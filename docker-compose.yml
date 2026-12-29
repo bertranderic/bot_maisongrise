@@ -1,0 +1,42 @@
+services:
+  mastodon-gamedev-bot:
+    build: .
+    container_name: mastodon-gamedev-bot
+    restart: unless-stopped
+    env_file:
+      - .env
+    volumes:
+      - ./config.json:/app/config.json:ro
+      - bot_state:/data
+    # Le bot ne fait que des requêtes sortantes HTTPS vers ton instance Mastodon,
+    # il n'a donc aucun port à exposer dans Traefik.
+    # Si ton instance Mastodon tourne aussi sur ce VPS derrière Traefik,
+    # l'URL publique HTTPS (ex: https://mastodon.tonsite.fr) fonctionne directement.
+
+  # ---------------------------------------------------------------------------
+  # OPTIONNEL : si tu veux héberger les fichiers du widget (mastodon-feed.js/css)
+  # sur un sous-domaine via ton Traefik existant, décommente le bloc ci-dessous
+  # et ajuste le nom du réseau Traefik + le nom de domaine.
+  # ---------------------------------------------------------------------------
+  # mastodon-widget:
+  #   image: nginx:alpine
+  #   container_name: mastodon-gamedev-widget
+  #   restart: unless-stopped
+  #   volumes:
+  #     - ./web:/usr/share/nginx/html:ro
+  #   networks:
+  #     - traefik_public
+  #   labels:
+  #     - "traefik.enable=true"
+  #     - "traefik.http.routers.mastodon-widget.rule=Host(`widget.tonsite.fr`)"
+  #     - "traefik.http.routers.mastodon-widget.entrypoints=websecure"
+  #     - "traefik.http.routers.mastodon-widget.tls.certresolver=letsencrypt"
+  #     - "traefik.http.services.mastodon-widget.loadbalancer.server.port=80"
+
+volumes:
+  bot_state:
+
+# Décommente si tu actives le service mastodon-widget ci-dessus :
+# networks:
+#   traefik_public:
+#     external: true

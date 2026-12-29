@@ -1,0 +1,33 @@
+name: Bot Mastodon Jeux Amateurs
+
+on:
+  schedule:
+    # Exécute le bot toutes les heures
+    - cron: "0 * * * *"
+  workflow_dispatch: # Permet aussi de lancer le bot manuellement depuis GitHub
+
+jobs:
+  boost-gamedev:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Récupérer le dépôt
+        uses: actions/checkout@v4
+
+      - name: Configurer Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Restaurer l'historique des posts boostés (state.json)
+        uses: actions/cache@v4
+        with:
+          path: state.json
+          key: mastodon-bot-state-${{ github.run_id }}
+          restore-keys: |
+            mastodon-bot-state-
+
+      - name: Lancer le bot Mastodon
+        env:
+          MASTODON_INSTANCE: ${{ secrets.MASTODON_INSTANCE }}
+          MASTODON_ACCESS_TOKEN: ${{ secrets.MASTODON_ACCESS_TOKEN }}
+        run: python bot.py

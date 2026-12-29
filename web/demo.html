@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Démo — Fil Mastodon Jeux Amateurs</title>
+  <link rel="stylesheet" href="./mastodon-feed.css" />
+  <style>
+    body {
+      max-width: 1080px;
+      margin: 2rem auto;
+      padding: 0 1rem;
+      font-family: system-ui, -apple-system, sans-serif;
+      background: #f1f5f9;
+      color: #0f172a;
+    }
+    .demo-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.75rem;
+      align-items: flex-end;
+      margin-bottom: 1.5rem;
+      padding: 1rem;
+      background: #ffffff;
+      border-radius: 12px;
+      border: 1px solid #e2e8f0;
+    }
+    .demo-bar label {
+      display: flex;
+      flex-direction: column;
+      font-size: 0.85rem;
+      font-weight: 600;
+      gap: 0.25rem;
+    }
+    .demo-bar input {
+      padding: 0.45rem 0.65rem;
+      border: 1px solid #cbd5e1;
+      border-radius: 8px;
+      font-size: 0.9rem;
+    }
+    .demo-bar button {
+      padding: 0.5rem 1rem;
+      border: none;
+      border-radius: 8px;
+      background: #6364ff;
+      color: #fff;
+      font-weight: 600;
+      cursor: pointer;
+    }
+  </style>
+</head>
+<body>
+  <h1>Projets de jeux amateurs repérés sur Mastodon</h1>
+
+  <!-- Barre de test pratique (à retirer quand tu l'intègres sur ton site) -->
+  <form class="demo-bar" id="demo-form">
+    <label>
+      Instance Mastodon
+      <input type="text" id="inp-instance" value="https://mastodon.gamedev.place" />
+    </label>
+    <label>
+      Nom d'utilisateur du bot
+      <input type="text" id="inp-username" value="godotengine" />
+    </label>
+    <label>
+      Nombre de posts
+      <input type="number" id="inp-limit" value="6" min="1" max="20" style="width: 80px;" />
+    </label>
+    <button type="submit">Tester ce compte</button>
+  </form>
+
+  <!--
+    C'EST CE BLOC QUE TU COPIES SUR TON SITE :
+    Remplace data-instance et data-username par ceux de ton bot !
+  -->
+  <div
+    id="mastodon-gamedev-feed"
+    data-mastodon-feed
+    data-instance="https://mastodon.gamedev.place"
+    data-username="godotengine"
+    data-limit="6"
+    data-only-boosts="false"
+    data-theme="light"
+  ></div>
+
+  <script src="./mastodon-feed.js" defer></script>
+  <script>
+    document.getElementById("demo-form").addEventListener("submit", function (e) {
+      e.preventDefault();
+      window.MastodonGameDevFeed.mount(
+        document.getElementById("mastodon-gamedev-feed"),
+        {
+          instance: document.getElementById("inp-instance").value,
+          username: document.getElementById("inp-username").value,
+          limit: document.getElementById("inp-limit").value,
+        }
+      );
+    });
+  </script>
+</body>
+</html>

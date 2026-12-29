@@ -1,0 +1,8 @@
+.git
+.github
+.env
+state.json
+__pycache__/
+*.pyc
+web/
+README.md

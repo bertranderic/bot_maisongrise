@@ -1,0 +1,88 @@
+{
+  "source_instances": [
+    "https://mastodon.gamedev.place",
+    "https://piaille.fr",
+    "https://mamot.fr"
+  ],
+  "hashtags": [
+    "gamedevfr",
+    "jeuindependant",
+    "jeuxindes",
+    "jeuvideo",
+    "indiedev",
+    "gamedev",
+    "devlog",
+    "godotengine",
+    "godot",
+    "pygame",
+    "pico8",
+    "love2d",
+    "raylib",
+    "gamemaker",
+    "screenshotsaturday"
+  ],
+  "bonus_keywords": [
+    "devlog",
+    "prototype",
+    "godot",
+    "pygame",
+    "pico8",
+    "pico-8",
+    "love2d",
+    "raylib",
+    "sdl",
+    "shader",
+    "pixelart",
+    "itch.io",
+    "gamejam",
+    "game jam",
+    "code",
+    "moteur",
+    "amateur",
+    "indie",
+    "indé",
+    "open source",
+    "jeu"
+  ],
+  "blocked_hashtags": [
+    "nft",
+    "crypto",
+    "web3",
+    "blockchain",
+    "giveaway",
+    "nsfw",
+    "aiart",
+    "onlyfans",
+    "promo"
+  ],
+  "blocked_keywords": [
+    "buy now",
+    "limited offer",
+    "airdrop",
+    "crypto",
+    "nft"
+  ],
+  "blocked_accounts": [],
+  "languages": [
+    "fr"
+  ],
+  "strict_language": true,
+  "prefer_language": "fr",
+  "local_only": false,
+  "require_media": false,
+  "allowed_media_types": [
+    "image",
+    "gifv",
+    "video"
+  ],
+  "skip_bots": true,
+  "skip_sensitive": true,
+  "min_text_length": 25,
+  "max_hashtags_per_post": 8,
+  "max_post_age_hours": 72,
+  "author_cooldown_hours": 24,
+  "posts_per_hashtag": 30,
+  "max_boosts_per_run": 3,
+  "interval_minutes": 30,
+  "state_retention_days": 30
+}
